@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .user-info {
+            background: #f7f7f7;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .user-info p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        .user-info strong {
+            color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #e53e3e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #c53030;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .success {
+            color: #38a169;
+            font-size: 14px;
+            margin-top: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Личный кабинет</h2>
+        <div class="user-info">
+            <p><strong>Добро пожаловать!</strong></p>
+            <p>Ваш ID пользователя: <strong id="userId"></strong></p>
+        </div>
+        <div id="message" class="success"></div>
+        <button onclick="logout()">Выйти</button>
+        <p class="message">Это защищенная страница. Доступ только для авторизованных пользователей.</p>
+    </div>
+
+    <script>
+        const userId = localStorage.getItem('userId');
+        
+        if (!userId) {
+            window.location.href = '/login.html';
+        } else {
+            document.getElementById('userId').textContent = userId;
+            document.getElementById('message').textContent = 'Вы успешно авторизованы!';
+        }
+
+        function logout() {
+            localStorage.removeItem('userId');
+            window.location.href = '/login.html';
+        }
+    </script>
+</body>
+</html>
